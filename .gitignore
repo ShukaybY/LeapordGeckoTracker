@@ -1,0 +1,21 @@
+# Python environment & cache
+venv/
+gecko-env/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS junk
+.DS_Store
+.AppleDouble
+Icon?
+
+# IDE
+.idea/
+
+# Project-specific: large data that lives on the VM, not in git
+raw_clips/
+frames/
+dataset/
+label-studio-data/
+qc_out/

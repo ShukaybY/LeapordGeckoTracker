@@ -4,7 +4,6 @@ A computer vision pipeline that watches a leopard gecko's enclosure, detects the
 
 ![Demo](docs/images/demo.gif)
 
-*(Real inference output on a raw clip, with the live confirmed behavior state overlaid. Full-resolution version: `docs/images/demo_walking.mp4`.)*
 
 ---
 
@@ -154,7 +153,6 @@ sqlite3 behavior_log.sqlite \
 
 ## Engineering notes
 
-A few things worth calling out that weren't just "run the tutorial":
 
 - **The camera's RTSP limitation was discovered mid-project**, after purchase, when the deployed model turned out to be the non-Pro base E1 rather than a variant that actually supports streaming. Rather than treating this as a blocker, the pipeline was restructured around `cv2.VideoCapture()`'s file-vs-stream API equivalence, so the core logic needed zero changes — only the ingestion method did.
 - **Zone coordinates were discovered, not measured** — clustering the trained model's own repeated detections across hundreds of frames turned out to be more reliable and far less tedious than manually reading pixel coordinates off screenshots.
